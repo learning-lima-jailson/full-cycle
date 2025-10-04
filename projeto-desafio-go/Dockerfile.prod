@@ -1,0 +1,13 @@
+FROM golang:latest AS builder
+
+WORKDIR /app
+
+COPY app/ /app
+
+RUN go build -ldflags="-s -w" -o full-cycle full-cycle-rocks.go
+
+FROM scratch
+
+COPY --from=builder /app .
+
+CMD ["./full-cycle"]
